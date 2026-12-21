@@ -87,15 +87,15 @@ client that a response failed validation because of it.
 DNS Security Extensions (DNSSEC) are specified in {{!RFC9364}}.
 
 DNSSEC provides a mechanism to attach cryptographic signatures to
-a subject RRset.  Signatures are encoded in a DNS message alongside
-the subject RRset as one or more RRSIG RRs with the same owner name
+a subject RRSet.  Signatures are encoded in a DNS message alongside
+the subject RRSet as one or more RRSIG RRs with the same owner name
 and class, whose Type Covered field matches the type of the subject
-RRset ({{Section 3 of !RFC4034}}). Different RRSIG RRs covering the
-same RRset might correspond to different signing keys and different
+RRSet ({{Section 3 of !RFC4034}}). Different RRSIG RRs covering the
+same RRSet might correspond to different signing keys and different
 signing algorithms.
 
 In {{Section 5.3.3 of !RFC4035}} the process for determining the
-authenticity of an RRset with more than one associated signature (RRSIG)
+authenticity of an RRSet with more than one associated signature (RRSIG)
 is considered. The specification {{!RFC4035}} defers the matter of
 whether every RRSIG needs to be checked individually to local policy:
 
@@ -120,7 +120,7 @@ The same section goes on to describe the costs of a more restrictive
 policy, which are discussed in {{security}}.
 
 {{Section 5.11 of !RFC6840}} makes a similar point about algorithms
-signalled in a zone's DS RRset:
+signalled in a zone's DS RRSet:
 
 >   Validators
 >   &#83;HOULD accept any single valid path.  They &#83;HOULD NOT insist that all
@@ -135,7 +135,7 @@ validation failed because of such a policy.
 Zones that adopt post-quantum algorithms will be signed with both
 post-quantum and traditional algorithms for an extended period,
 since few validators support the former and a validator that
-supports none of the algorithms in a zone's DS RRset treats the zone
+supports none of the algorithms in a zone's DS RRSet treats the zone
 as unsigned ({{Section 5.2 of !RFC4035}}). While a zone is signed
 with both, a validator following {{Section 5.11 of RFC6840}} gains
 no protection from the post-quantum signatures, since a valid
@@ -176,9 +176,9 @@ RSA/SHA-256 {{?RFC5702}}. A post-quantum or traditional signature is
 one made with an algorithm of that kind.
 
 Reference Algorithm Set:
-: For a zone with a DS RRset in its parent, the set of algorithms
-  that appear in that DS RRset (for a validator, the authenticated
-  DS RRset). For a zone with no DS RRset, such as the root zone, the
+: For a zone with a DS RRSet in its parent, the set of algorithms
+  that appear in that DS RRSet (for a validator, the authenticated
+  DS RRSet). For a zone with no DS RRSet, such as the root zone, the
   set of algorithms of the trust anchors for that zone: for a
   validator, those it has configured; for an authoritative server,
   which cannot know what each validator has configured, those
@@ -201,9 +201,9 @@ implement the following local policy.
 For a zone whose Reference Algorithm Set includes a post-quantum
 algorithm that the validator supports, a signature made using a
 traditional algorithm is not considered sufficient to authenticate
-any RRset in that zone. Such an RRset is authenticated only by a
+any RRSet in that zone. Such an RRSet is authenticated only by a
 valid signature made using a supported post-quantum algorithm in the
-Reference Algorithm Set; if no such signature validates, the RRset is
+Reference Algorithm Set; if no such signature validates, the RRSet is
 treated as Bogus, regardless of the validity of any signature made
 using a traditional algorithm.
 
@@ -214,7 +214,7 @@ post-quantum algorithm, validation proceeds as specified in
 This policy departs from the guidance in {{Sections 5.4 and 5.11 of
 RFC6840}} quoted in {{intro}}.
 
-## Why the Policy is Keyed on the DS RRset {#downgrade}
+## Why the Policy is Keyed on the DS RRSet {#downgrade}
 
 A simpler policy might ignore signatures made using traditional
 algorithms whenever signatures made using post-quantum algorithms
@@ -225,22 +225,22 @@ signatures from the response, leaving a forged traditional signature
 that the validator would accept.
 
 Keying the policy on the Reference Algorithm Set, which for most
-zones is the set of algorithms in the authenticated DS RRset, means
+zones is the set of algorithms in the authenticated DS RRSet, means
 that the absence of a post-quantum signature is detected, rather
 than silently tolerated.
 
 ## Dependency on the Chain of Trust {#chain}
 
-The DS RRset that signals the use of a post-quantum algorithm in a
+The DS RRSet that signals the use of a post-quantum algorithm in a
 zone is itself signed by the parent zone. If the parent zone is
 signed only with traditional algorithms, an attacker able to forge
-those signatures can also forge a DS RRset for the child zone that
+those signatures can also forge a DS RRSet for the child zone that
 omits the post-quantum algorithm, and the downgrade attack described
 in {{downgrade}} becomes possible again one level up.
 
 The policy described in {{local_policy}} therefore provides protection
 against a quantum-capable attacker only for zones where every DS
-RRset in the chain of trust, from the trust anchor down, is itself
+RRSet in the chain of trust, from the trust anchor down, is itself
 protected by a post-quantum signature that the policy requires. For
 other zones it adds the costs described in {{security}} without a
 corresponding gain in security. The consequences for the order in
@@ -254,7 +254,7 @@ authoritative server might omit them from responses sent over UDP
 {{I-D.jabley-dnsop-selective-rrsig}}. A validator implementing the
 policy described in {{local_policy}} obtains them over a stream
 transport, encrypted where available {{?RFC9539}}, as described in
-that document, before concluding that an RRset is Bogus. Protection
+that document, before concluding that an RRSet is Bogus. Protection
 against downgrade is for validators that choose it, and those
 validators use stream transports; UDP is best-effort support for
 validators that do not.
@@ -264,9 +264,9 @@ validators that do not.
 The local policy described in {{local_policy}} would have the effect
 of turning some DNS responses that might otherwise have been returned
 to a client into SERVFAIL responses: in particular, when validation of
-a traditional signature over some RRset succeeded while validation
-of a post-quantum signature over the same RRset did not. This applies
-to negative responses {{?RFC2308}} whose NSEC or NSEC3 RRsets fail
+a traditional signature over some RRSet succeeded while validation
+of a post-quantum signature over the same RRSet did not. This applies
+to negative responses {{?RFC2308}} whose NSEC or NSEC3 RRSets fail
 validation under the policy, as well as to positive responses.
 
 A resolver that returns a SERVFAIL response for this reason can
@@ -316,7 +316,7 @@ apply here:
 
 * Cache timing issues can cause properly signed data to fail
   validation, for example when a post-quantum algorithm is added to
-  or removed from a zone and cached DS, DNSKEY and RRSIG RRsets of
+  or removed from a zone and cached DS, DNSKEY and RRSIG RRSets of
   different ages are combined during validation. Zone operators
   introducing post-quantum algorithms need to follow the timing
   considerations for algorithm rollovers in {{?RFC6781}} and
