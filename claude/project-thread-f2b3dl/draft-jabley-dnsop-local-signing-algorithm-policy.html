@@ -1173,7 +1173,7 @@ client that a response failed validation because of it.<a href="#section-abstrac
             <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-a-local-policy-for-post-qua" class="internal xref">A Local Policy for Post-Quantum Validation</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1">
-                <p id="section-toc.1-1.3.2.1.1" class="keepWithNext"><a href="#section-3.1" class="auto internal xref">3.1</a>.  <a href="#name-why-the-policy-is-keyed-on-" class="internal xref">Why the Policy is Keyed on the DS RRset</a></p>
+                <p id="section-toc.1-1.3.2.1.1" class="keepWithNext"><a href="#section-3.1" class="auto internal xref">3.1</a>.  <a href="#name-why-the-policy-is-keyed-on-" class="internal xref">Why the Policy is Keyed on the DS RRSet</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2">
                 <p id="section-toc.1-1.3.2.2.1"><a href="#section-3.2" class="auto internal xref">3.2</a>.  <a href="#name-dependency-on-the-chain-of-" class="internal xref">Dependency on the Chain of Trust</a></p>
@@ -1225,14 +1225,14 @@ client that a response failed validation because of it.<a href="#section-abstrac
       </h2>
 <p id="section-1-1">DNS Security Extensions (DNSSEC) are specified in <span>[<a href="#RFC9364" class="cite xref">RFC9364</a>]</span>.<a href="#section-1-1" class="pilcrow">¶</a></p>
 <p id="section-1-2">DNSSEC provides a mechanism to attach cryptographic signatures to
-a subject RRset.  Signatures are encoded in a DNS message alongside
-the subject RRset as one or more RRSIG RRs with the same owner name
+a subject RRSet.  Signatures are encoded in a DNS message alongside
+the subject RRSet as one or more RRSIG RRs with the same owner name
 and class, whose Type Covered field matches the type of the subject
-RRset (<span><a href="https://rfc-editor.org/rfc/rfc4034#section-3" class="relref">Section 3</a> of [<a href="#RFC4034" class="cite xref">RFC4034</a>]</span>). Different RRSIG RRs covering the
-same RRset might correspond to different signing keys and different
+RRSet (<span><a href="https://rfc-editor.org/rfc/rfc4034#section-3" class="relref">Section 3</a> of [<a href="#RFC4034" class="cite xref">RFC4034</a>]</span>). Different RRSIG RRs covering the
+same RRSet might correspond to different signing keys and different
 signing algorithms.<a href="#section-1-2" class="pilcrow">¶</a></p>
 <p id="section-1-3">In <span><a href="https://rfc-editor.org/rfc/rfc4035#section-5.3.3" class="relref">Section 5.3.3</a> of [<a href="#RFC4035" class="cite xref">RFC4035</a>]</span> the process for determining the
-authenticity of an RRset with more than one associated signature (RRSIG)
+authenticity of an RRSet with more than one associated signature (RRSIG)
 is considered. The specification <span>[<a href="#RFC4035" class="cite xref">RFC4035</a>]</span> defers the matter of
 whether every RRSIG needs to be checked individually to local policy:<a href="#section-1-3" class="pilcrow">¶</a></p>
 <ul class="normal ulEmpty">
@@ -1255,7 +1255,7 @@ follows:<a href="#section-1-5" class="pilcrow">¶</a></p>
 <p id="section-1-7">The same section goes on to describe the costs of a more restrictive
 policy, which are discussed in <a href="#security" class="auto internal xref">Section 5</a>.<a href="#section-1-7" class="pilcrow">¶</a></p>
 <p id="section-1-8"><span><a href="https://rfc-editor.org/rfc/rfc6840#section-5.11" class="relref">Section 5.11</a> of [<a href="#RFC6840" class="cite xref">RFC6840</a>]</span> makes a similar point about algorithms
-signalled in a zone's DS RRset:<a href="#section-1-8" class="pilcrow">¶</a></p>
+signalled in a zone's DS RRSet:<a href="#section-1-8" class="pilcrow">¶</a></p>
 <ul class="normal ulEmpty">
 <li class="normal ulEmpty" id="section-1-9.1">
           <p id="section-1-9.1.1">Validators
@@ -1271,7 +1271,7 @@ validation failed because of such a policy.<a href="#section-1-10" class="pilcro
 <p id="section-1-11">Zones that adopt post-quantum algorithms will be signed with both
 post-quantum and traditional algorithms for an extended period,
 since few validators support the former and a validator that
-supports none of the algorithms in a zone's DS RRset treats the zone
+supports none of the algorithms in a zone's DS RRSet treats the zone
 as unsigned (<span><a href="https://rfc-editor.org/rfc/rfc4035#section-5.2" class="relref">Section 5.2</a> of [<a href="#RFC4035" class="cite xref">RFC4035</a>]</span>). While a zone is signed
 with both, a validator following <span><a href="https://rfc-editor.org/rfc/rfc6840#section-5.11" class="relref">Section 5.11</a> of [<a href="#RFC6840" class="cite xref">RFC6840</a>]</span> gains
 no protection from the post-quantum signatures, since a valid
@@ -1313,9 +1313,9 @@ one made with an algorithm of that kind.<a href="#section-2-3" class="pilcrow">�
 <span class="break"></span><dl class="dlParallel" id="section-2-4">
         <dt id="section-2-4.1">Reference Algorithm Set:</dt>
         <dd style="margin-left: 1.5em" id="section-2-4.2">
-          <p id="section-2-4.2.1">For a zone with a DS RRset in its parent, the set of algorithms
-that appear in that DS RRset (for a validator, the authenticated
-DS RRset). For a zone with no DS RRset, such as the root zone, the
+          <p id="section-2-4.2.1">For a zone with a DS RRSet in its parent, the set of algorithms
+that appear in that DS RRSet (for a validator, the authenticated
+DS RRSet). For a zone with no DS RRSet, such as the root zone, the
 set of algorithms of the trust anchors for that zone: for a
 validator, those it has configured; for an authoritative server,
 which cannot know what each validator has configured, those
@@ -1345,9 +1345,9 @@ implement the following local policy.<a href="#section-3-1" class="pilcrow">¶</
 <p id="section-3-2">For a zone whose Reference Algorithm Set includes a post-quantum
 algorithm that the validator supports, a signature made using a
 traditional algorithm is not considered sufficient to authenticate
-any RRset in that zone. Such an RRset is authenticated only by a
+any RRSet in that zone. Such an RRSet is authenticated only by a
 valid signature made using a supported post-quantum algorithm in the
-Reference Algorithm Set; if no such signature validates, the RRset is
+Reference Algorithm Set; if no such signature validates, the RRSet is
 treated as Bogus, regardless of the validity of any signature made
 using a traditional algorithm.<a href="#section-3-2" class="pilcrow">¶</a></p>
 <p id="section-3-3">For a zone whose Reference Algorithm Set includes no supported
@@ -1357,7 +1357,7 @@ post-quantum algorithm, validation proceeds as specified in
 <div id="downgrade">
 <section id="section-3.1">
         <h3 id="name-why-the-policy-is-keyed-on-">
-<a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-why-the-policy-is-keyed-on-" class="section-name selfRef">Why the Policy is Keyed on the DS RRset</a>
+<a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-why-the-policy-is-keyed-on-" class="section-name selfRef">Why the Policy is Keyed on the DS RRSet</a>
         </h3>
 <p id="section-3.1-1">A simpler policy might ignore signatures made using traditional
 algorithms whenever signatures made using post-quantum algorithms
@@ -1367,7 +1367,7 @@ forge traditional signatures could simply remove the post-quantum
 signatures from the response, leaving a forged traditional signature
 that the validator would accept.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
 <p id="section-3.1-2">Keying the policy on the Reference Algorithm Set, which for most
-zones is the set of algorithms in the authenticated DS RRset, means
+zones is the set of algorithms in the authenticated DS RRSet, means
 that the absence of a post-quantum signature is detected, rather
 than silently tolerated.<a href="#section-3.1-2" class="pilcrow">¶</a></p>
 </section>
@@ -1377,15 +1377,15 @@ than silently tolerated.<a href="#section-3.1-2" class="pilcrow">¶</a></p>
         <h3 id="name-dependency-on-the-chain-of-">
 <a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-dependency-on-the-chain-of-" class="section-name selfRef">Dependency on the Chain of Trust</a>
         </h3>
-<p id="section-3.2-1">The DS RRset that signals the use of a post-quantum algorithm in a
+<p id="section-3.2-1">The DS RRSet that signals the use of a post-quantum algorithm in a
 zone is itself signed by the parent zone. If the parent zone is
 signed only with traditional algorithms, an attacker able to forge
-those signatures can also forge a DS RRset for the child zone that
+those signatures can also forge a DS RRSet for the child zone that
 omits the post-quantum algorithm, and the downgrade attack described
 in <a href="#downgrade" class="auto internal xref">Section 3.1</a> becomes possible again one level up.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
 <p id="section-3.2-2">The policy described in <a href="#local_policy" class="auto internal xref">Section 3</a> therefore provides protection
 against a quantum-capable attacker only for zones where every DS
-RRset in the chain of trust, from the trust anchor down, is itself
+RRSet in the chain of trust, from the trust anchor down, is itself
 protected by a post-quantum signature that the policy requires. For
 other zones it adds the costs described in <a href="#security" class="auto internal xref">Section 5</a> without a
 corresponding gain in security. The consequences for the order in
@@ -1403,7 +1403,7 @@ authoritative server might omit them from responses sent over UDP
 <span>[<a href="#I-D.jabley-dnsop-selective-rrsig" class="cite xref">I-D.jabley-dnsop-selective-rrsig</a>]</span>. A validator implementing the
 policy described in <a href="#local_policy" class="auto internal xref">Section 3</a> obtains them over a stream
 transport, encrypted where available <span>[<a href="#RFC9539" class="cite xref">RFC9539</a>]</span>, as described in
-that document, before concluding that an RRset is Bogus. Protection
+that document, before concluding that an RRSet is Bogus. Protection
 against downgrade is for validators that choose it, and those
 validators use stream transports; UDP is best-effort support for
 validators that do not.<a href="#section-3.3-1" class="pilcrow">¶</a></p>
@@ -1419,9 +1419,9 @@ validators that do not.<a href="#section-3.3-1" class="pilcrow">¶</a></p>
 <p id="section-4-1">The local policy described in <a href="#local_policy" class="auto internal xref">Section 3</a> would have the effect
 of turning some DNS responses that might otherwise have been returned
 to a client into SERVFAIL responses: in particular, when validation of
-a traditional signature over some RRset succeeded while validation
-of a post-quantum signature over the same RRset did not. This applies
-to negative responses <span>[<a href="#RFC2308" class="cite xref">RFC2308</a>]</span> whose NSEC or NSEC3 RRsets fail
+a traditional signature over some RRSet succeeded while validation
+of a post-quantum signature over the same RRSet did not. This applies
+to negative responses <span>[<a href="#RFC2308" class="cite xref">RFC2308</a>]</span> whose NSEC or NSEC3 RRSets fail
 validation under the policy, as well as to positive responses.<a href="#section-4-1" class="pilcrow">¶</a></p>
 <p id="section-4-2">A resolver that returns a SERVFAIL response for this reason can
 include the Extended DNS Error (EDE) <span>[<a href="#RFC8914" class="cite xref">RFC8914</a>]</span> "DNSSEC Bogus
@@ -1476,7 +1476,7 @@ ways, but the policy adds one more.<a href="#section-5-3.1.1" class="pilcrow">¶
         <li class="normal" id="section-5-3.2">
           <p id="section-5-3.2.1">Cache timing issues can cause properly signed data to fail
 validation, for example when a post-quantum algorithm is added to
-or removed from a zone and cached DS, DNSKEY and RRSIG RRsets of
+or removed from a zone and cached DS, DNSKEY and RRSIG RRSets of
 different ages are combined during validation. Zone operators
 introducing post-quantum algorithms need to follow the timing
 considerations for algorithm rollovers in <span>[<a href="#RFC6781" class="cite xref">RFC6781</a>]</span> and
