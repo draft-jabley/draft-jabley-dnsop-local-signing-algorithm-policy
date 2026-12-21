@@ -21,8 +21,8 @@ venue:
   type: "Working Group"
   mail: "dnsop@ietf.org"
   arch: "https://mailarchive.ietf.org/arch/browse/dnsop/"
-  github: "ableyjoe/draft-jabley-dnsop-local-signing-algorithm-policy"
-  latest: "https://ableyjoe.github.io/draft-jabley-dnsop-local-signing-algorithm-policy/draft-jabley-dnsop-local-signing-algorithm-policy.html"
+  github: "draft-jabley/draft-jabley-dnsop-local-signing-algorithm-policy"
+  latest: "https://draft-jabley.github.io/draft-jabley-dnsop-local-signing-algorithm-policy/draft-jabley-dnsop-local-signing-algorithm-policy.html"
 
 author:
  -
