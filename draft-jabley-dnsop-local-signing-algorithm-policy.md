@@ -176,15 +176,15 @@ RSA/SHA-256 {{?RFC5702}}. A post-quantum or traditional signature is
 one made with an algorithm of that kind.
 
 Reference Algorithm Set:
-: For a zone with a DS RRSet in its parent, the set of algorithms
-  that appear in that DS RRSet (for a validator, the authenticated
-  DS RRSet). For a zone with no DS RRSet, such as the root zone, the
-  set of algorithms of the trust anchors for that zone: for a
-  validator, those it has configured; for an authoritative server,
-  which cannot know what each validator has configured, those
-  published for the zone by its operator. The two coincide except
-  while the algorithms of a zone's trust anchors are being changed.
-  The same definition is used in
+: For a validator, the set of algorithms that it relies on to
+  authenticate a zone's apex DNSKEY RRSet. Where the validator relies
+  on locally configured trust anchors for the zone, as it does for the
+  root zone, these are the algorithms of those trust anchors.
+  Otherwise, they are the algorithms that appear in the authenticated
+  DS RRSet in the zone's parent. Where both are available, which of
+  them a validator uses is its own choice ({{Section 5.10 of RFC6840}}).
+
+: The same definition is used for validators in
   {{I-D.jabley-dnsop-selective-rrsig}}.
 
 Stream transport:
