@@ -359,10 +359,6 @@ Reference:
 
 This section is intended to be removed before publication.
 
-## draft-jabley-dnsop-local-signing-algorithm-policy-00
-
-Initial draft circulated for comment.
-
 ## draft-jabley-dnsop-local-signing-algorithm-policy-01
 
 Changed the title, and adopted the terms "post-quantum" and
