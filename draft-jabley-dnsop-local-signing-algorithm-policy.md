@@ -70,15 +70,17 @@ informative:
 --- abstract
 
 Security-aware resolvers validate signatures, where available, in
-order to protect their clients from inauthentic data.  DNSSEC treats
+order to protect their clients from inauthentic data. DNSSEC treats
 all algorithms as equal when it comes to validation, such that a
 single valid signature is considered sufficient proof of authenticity,
 and data are only to be judged to be inauthentic if all available
-signatures are found to be invalid. However, a resolver might have
-a different local policy, e.g. in its handling of post-quantum
-signatures.  This document discusses such local policy and defines
-an Extended DNS Error that a resolver can use to indicate to a
-client that a response failed validation because of it.
+signatures are found to be invalid.
+
+However, a resolver might have a different local policy, e.g. in its
+handling of post-quantum signatures. This document discusses such
+local policy and defines an Extended DNS Error that a resolver can use
+to indicate to a client that a response failed validation because of
+it.
 
 --- middle
 
@@ -390,7 +392,8 @@ draft-jabley-dnsop-selective-rrsig.
 Spelled RRSet consistently, named the models used in the note on the
 use of AI tools, and added this change history.
 
-Updated the references to companion drafts.
+Split the abstract into paragraphs. Updated the references to
+companion drafts.
 
 
 # Acknowledgments
