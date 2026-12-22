@@ -91,9 +91,8 @@ Table of Contents
      7.1.  Normative References
      7.2.  Informative References
    Appendix A.  Change History
-     A.1.  draft-jabley-dnsop-local-signing-algorithm-policy-00
-     A.2.  draft-jabley-dnsop-local-signing-algorithm-policy-01
-     A.3.  draft-jabley-dnsop-local-signing-algorithm-policy-02
+     A.1.  draft-jabley-dnsop-local-signing-algorithm-policy-01
+     A.2.  draft-jabley-dnsop-local-signing-algorithm-policy-02
    Acknowledgments
    Author's Address
 
@@ -496,11 +495,7 @@ Appendix A.  Change History
 
    This section is intended to be removed before publication.
 
-A.1.  draft-jabley-dnsop-local-signing-algorithm-policy-00
-
-   Initial draft circulated for comment.
-
-A.2.  draft-jabley-dnsop-local-signing-algorithm-policy-01
+A.1.  draft-jabley-dnsop-local-signing-algorithm-policy-01
 
    Changed the title, and adopted the terms "post-quantum" and
    "traditional" from RFC 9794.  Keyed the policy on the algorithms in
@@ -515,7 +510,7 @@ A.2.  draft-jabley-dnsop-local-signing-algorithm-policy-01
    explained why this is described as an interim local policy.  Added a
    note on the use of AI tools in preparing the document.
 
-A.3.  draft-jabley-dnsop-local-signing-algorithm-policy-02
+A.2.  draft-jabley-dnsop-local-signing-algorithm-policy-02
 
    Redefined the Reference Algorithm Set according to what a validator
    relies on, so that locally configured trust anchors are considered
