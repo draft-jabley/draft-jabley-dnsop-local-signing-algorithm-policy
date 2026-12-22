@@ -1423,6 +1423,13 @@ that document, before concluding that an RRSet is Bogus. Protection
 against downgrade is for validators that choose it, and those
 validators use stream transports; UDP is best-effort support for
 validators that do not.<a href="#section-3.3-1" class="pilcrow">¶</a></p>
+<p id="section-3.3-2">A validator that sends its queries through another resolver cannot
+choose the transport used to query authoritative servers, and might
+have no way to obtain a signature that was omitted. The policy is not
+suitable for such a validator unless the resolvers it depends on are
+known to obtain every signature, or it can query authoritative servers
+itself. This is discussed further in
+<span><a href="https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-selective-rrsig-01#section-4.4" class="relref">Section 4.4</a> of [<a href="#I-D.jabley-dnsop-selective-rrsig" class="cite xref">I-D.jabley-dnsop-selective-rrsig</a>]</span>.<a href="#section-3.3-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1701,8 +1708,11 @@ where a validator uses them, to match
 draft-jabley-dnsop-selective-rrsig.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
 <p id="appendix-A.2-2">Spelled RRSet consistently, named the models used in the note on the
 use of AI tools, and added this change history.<a href="#appendix-A.2-2" class="pilcrow">¶</a></p>
-<p id="appendix-A.2-3">Split the abstract into paragraphs. Updated the references to
-companion drafts.<a href="#appendix-A.2-3" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-3">Explained when the policy is not suitable for validators that send
+their queries through other resolvers. Acknowledged Philip Homburg,
+who raised the problem.<a href="#appendix-A.2-3" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-4">Split the abstract into paragraphs. Updated the references to
+companion drafts.<a href="#appendix-A.2-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1712,14 +1722,16 @@ companion drafts.<a href="#appendix-A.2-3" class="pilcrow">¶</a></p>
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-B-1">This document was prepared with the help of two AI tools. Claude Code
+<p id="appendix-B-1">Philip Homburg described the difficulties that arise for validators
+that send their queries through other resolvers.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+<p id="appendix-B-2">This document was prepared with the help of two AI tools. Claude Code
 (Claude Opus 5.5, Anthropic) was used to explore ideas, to research prior work, to
 check statements about other documents and IANA registries, and to
 check the document for internal consistency. Lumo (Lumo Max 2.0, Proton) was
 used for an independent review of the document before submission. The
 text was written and edited by the author and by both tools, and it is
 difficult to assess precisely how much each contributed. The author
-reviewed the final text and is responsible for its content.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+reviewed the final text and is responsible for its content.<a href="#appendix-B-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">

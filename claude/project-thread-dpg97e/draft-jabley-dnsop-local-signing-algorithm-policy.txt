@@ -268,6 +268,14 @@ Table of Contents
    stream transports; UDP is best-effort support for validators that do
    not.
 
+   A validator that sends its queries through another resolver cannot
+   choose the transport used to query authoritative servers, and might
+   have no way to obtain a signature that was omitted.  The policy is
+   not suitable for such a validator unless the resolvers it depends on
+   are known to obtain every signature, or it can query authoritative
+   servers itself.  This is discussed further in Section 4.4 of
+   [I-D.jabley-dnsop-selective-rrsig].
+
 4.  Signals to Clients of Resolvers
 
    The local policy described in Section 3 would have the effect of
@@ -528,10 +536,17 @@ A.2.  draft-jabley-dnsop-local-signing-algorithm-policy-02
    Spelled RRSet consistently, named the models used in the note on the
    use of AI tools, and added this change history.
 
+   Explained when the policy is not suitable for validators that send
+   their queries through other resolvers.  Acknowledged Philip Homburg,
+   who raised the problem.
+
    Split the abstract into paragraphs.  Updated the references to
    companion drafts.
 
 Acknowledgments
+
+   Philip Homburg described the difficulties that arise for validators
+   that send their queries through other resolvers.
 
    This document was prepared with the help of two AI tools.  Claude
    Code (Claude Opus 5.5, Anthropic) was used to explore ideas, to
