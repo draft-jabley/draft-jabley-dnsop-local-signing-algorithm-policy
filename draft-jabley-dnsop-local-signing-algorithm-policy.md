@@ -355,6 +355,42 @@ Reference:
 
 --- back
 
+# Change History
+
+This section is intended to be removed before publication.
+
+## draft-jabley-dnsop-local-signing-algorithm-policy-01
+
+Changed the title, and adopted the terms "post-quantum" and
+"traditional" from RFC 9794.
+
+Keyed the policy on the algorithms in the authenticated DS RRSet or
+trust anchors, instead of on the signatures present in a response,
+which an attacker could remove. Described the dependency on the chain
+of trust, and the use of stream transports to obtain signatures
+omitted from responses sent over UDP. Expanded the security
+considerations.
+
+Requested a new Extended DNS Error, "DNSSEC Bogus (Local Policy)",
+instead of using the existing "DNSSEC Bogus" code.
+
+Referred to draft-jabley-dnsop-pq-dnssec-transition for the overall
+transition. Cited SSAC report SAC137, and explained why this is
+described as an interim local policy.
+
+Added a note on the use of AI tools in preparing the document.
+
+## draft-jabley-dnsop-local-signing-algorithm-policy-02
+
+Redefined the Reference Algorithm Set according to what a validator
+relies on, so that locally configured trust anchors are considered
+where a validator uses them, to match
+draft-jabley-dnsop-selective-rrsig.
+
+Spelled RRSet consistently, named the models used in the note on the
+use of AI tools, and added this change history.
+
+
 # Acknowledgments
 {:numbered="false"}
 
