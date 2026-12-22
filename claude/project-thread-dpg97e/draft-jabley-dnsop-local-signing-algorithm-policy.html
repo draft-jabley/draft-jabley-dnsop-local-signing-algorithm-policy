@@ -1673,17 +1673,19 @@ Served range:<a href="#section-6-1" class="pilcrow">¶</a></p>
 <a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-draft-jabley-dnsop-local-si" class="section-name selfRef">draft-jabley-dnsop-local-signing-algorithm-policy-01</a>
         </h3>
 <p id="appendix-A.1-1">Changed the title, and adopted the terms "post-quantum" and
-"traditional" from RFC 9794. Keyed the policy on the algorithms in the
-authenticated DS RRSet or trust anchors, instead of on the signatures
-present in a response, which an attacker could remove. Described the
-dependency on the chain of trust, and the use of stream transports to
-obtain signatures omitted from responses sent over UDP. Requested a
-new Extended DNS Error, "DNSSEC Bogus (Local Policy)", instead of
-using the existing "DNSSEC Bogus" code. Expanded the security
-considerations. Referred to draft-jabley-dnsop-pq-dnssec-transition
-for the overall transition. Cited SSAC report SAC137, and explained
-why this is described as an interim local policy. Added a note on the
-use of AI tools in preparing the document.<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
+"traditional" from RFC 9794.<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-2">Keyed the policy on the algorithms in the authenticated DS RRSet or
+trust anchors, instead of on the signatures present in a response,
+which an attacker could remove. Described the dependency on the chain
+of trust, and the use of stream transports to obtain signatures
+omitted from responses sent over UDP. Expanded the security
+considerations.<a href="#appendix-A.1-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-3">Requested a new Extended DNS Error, "DNSSEC Bogus (Local Policy)",
+instead of using the existing "DNSSEC Bogus" code.<a href="#appendix-A.1-3" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-4">Referred to draft-jabley-dnsop-pq-dnssec-transition for the overall
+transition. Cited SSAC report SAC137, and explained why this is
+described as an interim local policy.<a href="#appendix-A.1-4" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-5">Added a note on the use of AI tools in preparing the document.<a href="#appendix-A.1-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="draft-jabley-dnsop-local-signing-algorithm-policy-02">
@@ -1694,9 +1696,9 @@ use of AI tools in preparing the document.<a href="#appendix-A.1-1" class="pilcr
 <p id="appendix-A.2-1">Redefined the Reference Algorithm Set according to what a validator
 relies on, so that locally configured trust anchors are considered
 where a validator uses them, to match
-draft-jabley-dnsop-selective-rrsig. Spelled RRSet consistently, and
-named the models used in the note on the use of AI tools. Added this
-change history.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
+draft-jabley-dnsop-selective-rrsig.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-2">Spelled RRSet consistently, named the models used in the note on the
+use of AI tools, and added this change history.<a href="#appendix-A.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
