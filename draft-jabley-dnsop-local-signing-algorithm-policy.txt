@@ -18,11 +18,13 @@ Abstract
    all algorithms as equal when it comes to validation, such that a
    single valid signature is considered sufficient proof of
    authenticity, and data are only to be judged to be inauthentic if all
-   available signatures are found to be invalid.  However, a resolver
-   might have a different local policy, e.g. in its handling of post-
-   quantum signatures.  This document discusses such local policy and
-   defines an Extended DNS Error that a resolver can use to indicate to
-   a client that a response failed validation because of it.
+   available signatures are found to be invalid.
+
+   However, a resolver might have a different local policy, e.g. in its
+   handling of post-quantum signatures.  This document discusses such
+   local policy and defines an Extended DNS Error that a resolver can
+   use to indicate to a client that a response failed validation because
+   of it.
 
 About This Document
 
@@ -404,16 +406,16 @@ Table of Contents
    [I-D.jabley-dnsop-pq-dnssec-transition]
               Abley, J., "A Transition Plan for Post-Quantum DNSSEC",
               Work in Progress, Internet-Draft, draft-jabley-dnsop-pq-
-              dnssec-transition-00, 2026,
+              dnssec-transition-01, 2026,
               <https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-
-              pq-dnssec-transition-00>.
+              pq-dnssec-transition-01>.
 
    [I-D.jabley-dnsop-selective-rrsig]
               Abley, J., "Selective Inclusion of DNSSEC Signatures in
               Authoritative Responses", Work in Progress, Internet-
-              Draft, draft-jabley-dnsop-selective-rrsig-00, 2026,
+              Draft, draft-jabley-dnsop-selective-rrsig-01, 2026,
               <https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-
-              selective-rrsig-00>.
+              selective-rrsig-01>.
 
    [I-D.kaizer-dnsop-ml-dsa-mtl-dnssec]
               Kaizer, A., Harvey, J., Kaliski, B., and S. Sheth,
@@ -525,6 +527,9 @@ A.2.  draft-jabley-dnsop-local-signing-algorithm-policy-02
 
    Spelled RRSet consistently, named the models used in the note on the
    use of AI tools, and added this change history.
+
+   Split the abstract into paragraphs.  Updated the references to
+   companion drafts.
 
 Acknowledgments
 
