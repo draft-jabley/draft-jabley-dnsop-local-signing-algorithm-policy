@@ -4,8 +4,8 @@
 
 Domain Name System Operations                                   J. Abley
 Internet-Draft                                                Cloudflare
-Intended status: Informational                          21 December 2026
-Expires: 24 June 2027
+Intended status: Informational                          22 December 2026
+Expires: 25 June 2027
 
 
 Supporting Post-Quantum Algorithms in DNSSEC with Local Resolver Policy
@@ -59,7 +59,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 24 June 2027.
+   This Internet-Draft will expire on 25 June 2027.
 
 Copyright Notice
 
@@ -180,15 +180,16 @@ Table of Contents
    [RFC6605] and RSA/SHA-256 [RFC5702].  A post-quantum or traditional
    signature is one made with an algorithm of that kind.
 
-   Reference Algorithm Set:  For a zone with a DS RRSet in its parent,
-      the set of algorithms that appear in that DS RRSet (for a
-      validator, the authenticated DS RRSet).  For a zone with no DS
-      RRSet, such as the root zone, the set of algorithms of the trust
-      anchors for that zone: for a validator, those it has configured;
-      for an authoritative server, which cannot know what each validator
-      has configured, those published for the zone by its operator.  The
-      two coincide except while the algorithms of a zone's trust anchors
-      are being changed.  The same definition is used in
+   Reference Algorithm Set:  For a validator, the set of algorithms that
+      it relies on to authenticate a zone's apex DNSKEY RRSet.  Where
+      the validator relies on locally configured trust anchors for the
+      zone, as it does for the root zone, these are the algorithms of
+      those trust anchors.  Otherwise, they are the algorithms that
+      appear in the authenticated DS RRSet in the zone's parent.  Where
+      both are available, which of them a validator uses is its own
+      choice (Section 5.10 of [RFC6840]).
+
+      The same definition is used for validators in
       [I-D.jabley-dnsop-selective-rrsig].
 
    Stream transport:  DNS over TCP [RFC7766], DNS over TLS [RFC7858],
@@ -420,11 +421,12 @@ Table of Contents
               draft-kaizer-dnsop-ml-dsa-mtl-dnssec-07>.
 
    [I-D.westerbaan-dnssec-mldsa]
-              Westerbaan, B. and S. Schmieg, "Module-Lattice Digital
-              Signature Algorithm for DNSSEC", Work in Progress,
-              Internet-Draft, draft-westerbaan-dnssec-mldsa-04, 11
-              August 2026, <https://datatracker.ietf.org/doc/html/draft-
-              westerbaan-dnssec-mldsa-04>.
+              Westerbaan, B., Schmieg, S., and P. E. Hoffman, "Module-
+              Lattice Digital Signature Algorithm for DNSSEC", Work in
+              Progress, Internet-Draft, draft-westerbaan-dnssec-mldsa-
+              05, 21 December 2026,
+              <https://datatracker.ietf.org/doc/html/draft-westerbaan-
+              dnssec-mldsa-05>.
 
    [RFC2308]  Andrews, M., "Negative Caching of DNS Queries (DNS
               NCACHE)", RFC 2308, DOI 10.17487/RFC2308, March 1998,
