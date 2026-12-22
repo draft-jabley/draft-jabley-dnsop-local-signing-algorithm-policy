@@ -261,6 +261,14 @@ against downgrade is for validators that choose it, and those
 validators use stream transports; UDP is best-effort support for
 validators that do not.
 
+A validator that sends its queries through another resolver cannot
+choose the transport used to query authoritative servers, and might
+have no way to obtain a signature that was omitted. The policy is not
+suitable for such a validator unless the resolvers it depends on are
+known to obtain every signature, or it can query authoritative servers
+itself. This is discussed further in
+{{Section 4.4 of I-D.jabley-dnsop-selective-rrsig}}.
+
 # Signals to Clients of Resolvers {#signal}
 
 The local policy described in {{local_policy}} would have the effect
@@ -392,12 +400,19 @@ draft-jabley-dnsop-selective-rrsig.
 Spelled RRSet consistently, named the models used in the note on the
 use of AI tools, and added this change history.
 
+Explained when the policy is not suitable for validators that send
+their queries through other resolvers. Acknowledged Philip Homburg,
+who raised the problem.
+
 Split the abstract into paragraphs. Updated the references to
 companion drafts.
 
 
 # Acknowledgments
 {:numbered="false"}
+
+Philip Homburg described the difficulties that arise for validators
+that send their queries through other resolvers.
 
 This document was prepared with the help of two AI tools. Claude Code
 (Claude Opus 5.5, Anthropic) was used to explore ideas, to research prior work, to
