@@ -55,7 +55,7 @@ informative:
       organization: Cloudflare
     date: 2026
     seriesinfo:
-      Internet-Draft: draft-jabley-dnsop-pq-dnssec-transition-01
+      Internet-Draft: draft-jabley-dnsop-pq-dnssec-transition-02
     refcontent: Work in Progress
   I-D.jabley-dnsop-selective-rrsig:
     title: "Selective Inclusion of DNSSEC Signatures in Authoritative Responses"
@@ -176,6 +176,12 @@ and MTL-ML-DSA-44, algorithm 19
 algorithms are ECDSA Curve P-384 with SHA-384 {{?RFC6605}} and
 RSA/SHA-256 {{?RFC5702}}. A post-quantum or traditional signature is
 one made with an algorithm of that kind.
+
+An algorithm that combines a post-quantum component with a traditional
+one, so that a signature is valid only if both components are, is a
+post-quantum algorithm for the purposes of this document. {{RFC9794}}
+calls this a "PQ/T hybrid composite"; examples are proposed in
+{{?I-D.huque-dnsop-composite-mldsa}}.
 
 Reference Algorithm Set:
 : For a validator, the set of algorithms that it relies on to
@@ -314,6 +320,21 @@ the chain of trust above the zone concerned, as described in
 presence of post-quantum signatures in a response offers no protection
 against a quantum-capable attacker.
 
+The policy protects against weaknesses in traditional algorithms, not
+in post-quantum ones. An attacker able to forge signatures made with a
+supported post-quantum algorithm in a zone's Reference Algorithm Set
+can produce data that the policy accepts, and a valid traditional
+signature is not required as a second check. A composite algorithm,
+such as those in {{I-D.huque-dnsop-composite-mldsa}}, is intended to
+remain secure if either of its components does. That benefit is lost,
+however, if the Reference Algorithm Set also includes a supported
+post-quantum algorithm without a traditional component, such as
+ML-DSA-44, since the policy accepts a valid signature made with either.
+It is also lost if any zone higher in the chain of trust can be
+validated using such an algorithm. A validator could adopt a stricter
+policy that requires the composite signature where both are available;
+that policy is not described here.
+
 {{Section 5.4 of RFC6840}} lists the costs of a validation policy
 that is more restrictive than accepting any valid signature. They
 apply here:
@@ -407,6 +428,13 @@ who raised the problem.
 Split the abstract into paragraphs. Updated the references to
 companion drafts.
 
+## draft-jabley-dnsop-local-signing-algorithm-policy-03
+
+Said that an algorithm combining post-quantum and traditional
+components counts as a post-quantum algorithm. Explained that the
+policy does not protect against weaknesses in post-quantum algorithms,
+and when a composite algorithm does.
+
 
 # Acknowledgments
 {:numbered="false"}
@@ -415,7 +443,7 @@ Philip Homburg described the difficulties that arise for validators
 that send their queries through other resolvers.
 
 This document was prepared with the help of two AI tools. Claude Code
-(Claude Opus 5.5, Anthropic) was used to explore ideas, to research prior work, to
+(Claude Opus 5.5 and 5.6, Anthropic) was used to explore ideas, to research prior work, to
 check statements about other documents and IANA registries, and to
 check the document for internal consistency. Lumo (Lumo Max 2.0, Proton) was
 used for an independent review of the document before submission. The
